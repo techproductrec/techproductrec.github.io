@@ -33,7 +33,7 @@ function toggleMobileNav() {
   const nav = document.getElementById('mobileNav');
   const hamburger = document.querySelector('.hamburger');
   if (nav) {
-    nav.classList.toggle('open');
+    nav.classList.toggle('active');
     if (hamburger) {
       hamburger.classList.toggle('active');
     }
