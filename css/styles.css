@@ -200,7 +200,7 @@ img {
   padding: 16px 24px;
   flex-direction: column;
   gap: 12px;
-  z-index: 999;
+  z-index: 1001;
   box-shadow: var(--shadow-lg);
 }
 
