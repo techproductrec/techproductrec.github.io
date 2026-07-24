@@ -847,3 +847,47 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Print Styles ===== */
+@media print {
+  .navbar,
+  .mobile-nav,
+  .hero,
+  .search-filter,
+  .filter-buttons,
+  .footer,
+  .contact-section,
+  .theme-toggle,
+  .hamburger,
+  .sidebar-card {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+  }
+
+  .product-card,
+  .sidebar-card,
+  .about-content,
+  .review-content {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+
+  a {
+    color: black !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    opacity: 0.7;
+  }
+
+  .buy-link::after {
+    content: none !important;
+  }
+}
