@@ -528,6 +528,13 @@ img {
   color: white;
 }
 
+.paid-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .spec-table {
   width: 100%;
   border-collapse: collapse;
@@ -791,6 +798,11 @@ img {
   border-top: 1px solid rgba(255,255,255,0.1);
   color: rgba(255,255,255,0.5);
   font-size: 0.85rem;
+}
+
+.footer .site-disclosure {
+  margin-bottom: 8px;
+  color: rgba(255,255,255,0.85);
 }
 
 /* ===== Responsive ===== */
