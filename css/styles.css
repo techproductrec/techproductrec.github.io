@@ -8,7 +8,7 @@
   --bg:#fff; --soft:#f4f1ed; --card:#fff; --ink:#171412; --muted:#5f5952; --line:#dfd9d1;
   --buy:#ff4a1c; --buy-hover:#ff6a43; --on-colour:#171412;
   --good:#1c7541; --catch:#b3261e;
-  --tv:#c5b8ff; --laptop:#ffd23f; --phone:#ff9ecb; --home:#8fe0a8; --accessories:#7cc4ff;
+  --tv:#c5b8ff; --laptop:#ffd23f; --phone:#ff9ecb; --home:#8fe0a8; --accessories:#7cc4ff; --travel:#c9e34f;
   --display:"Sofia Sans Condensed","Arial Narrow",Impact,sans-serif;
   --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --gut:clamp(16px,4vw,64px); --head:64px;
@@ -17,13 +17,13 @@
   color-scheme:dark;
   --bg:#141210; --soft:#1e1b18; --card:#262220; --ink:#f7f3ed; --muted:#b8b0a6; --line:#3b3530;
   --good:#7ad69a; --catch:#ff9a8c;
-  --tv:#a897ee; --laptop:#e6b62e; --phone:#e583b1; --home:#6cc68a; --accessories:#5da9e6;
+  --tv:#a897ee; --laptop:#e6b62e; --phone:#e583b1; --home:#6cc68a; --accessories:#5da9e6; --travel:#aec741;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
   --bg:#141210; --soft:#1e1b18; --card:#262220; --ink:#f7f3ed; --muted:#b8b0a6; --line:#3b3530;
   --good:#7ad69a; --catch:#ff9a8c;
-  --tv:#a897ee; --laptop:#e6b62e; --phone:#e583b1; --home:#6cc68a; --accessories:#5da9e6;
+  --tv:#a897ee; --laptop:#e6b62e; --phone:#e583b1; --home:#6cc68a; --accessories:#5da9e6; --travel:#aec741;
 }}
 
 /* Category colour: put one of these on any block that belongs to a category */
@@ -32,6 +32,7 @@
 .c-phone{--c:var(--phone);--deep:#b82873;--tint:#ffd0e5}
 .c-home{--c:var(--home);--deep:#1c7541;--tint:#c9f3d6}
 .c-accessories{--c:var(--accessories);--deep:#0d5c9c;--tint:#bfe2ff}
+.c-travel{--c:var(--travel);--deep:#566600;--tint:#e9f5b0}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 72px);-webkit-text-size-adjust:100%}
@@ -87,7 +88,7 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
 .wall a{position:relative;flex:1 1 0;overflow:hidden;background:var(--c);color:var(--on-colour);text-decoration:none;padding:20px 22px;transition:flex-grow .35s cubic-bezier(.2,.7,.2,1)}
 .wall b{display:block;position:relative;z-index:1;font:900 clamp(1.6rem,3vw,2.9rem)/.95 var(--display)}
 .wall span{position:relative;z-index:1;font-size:1rem;font-weight:500}
-.wall svg{position:absolute;left:50%;bottom:4%;width:auto;height:66%;max-width:none;transform:translateX(-50%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.wall svg{position:absolute;left:50%;bottom:4%;width:130%;height:auto;max-height:70%;max-width:none;transform:translateX(-50%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .wall a:focus-visible{outline-offset:-6px;outline-color:var(--on-colour)}
 @media (hover:hover){.wall a:hover{flex-grow:1.4}.wall a:hover svg{transform:translateX(-50%) scale(1.05)}}
 
@@ -227,6 +228,12 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
 .compare-page .buy-link svg{flex:none}
 .buy-link.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .fit-note{margin-top:14px}
+.extra-link{margin-top:12px;font-weight:600}
+.extra-link a{text-underline-offset:4px}
+.review-layout .basis-note{margin-top:32px!important}
+.review-layout .sources{margin-top:36px;font-size:1rem}
+.review-layout .sources h2{font-size:1.75rem}
+.review-layout .sources ul{columns:1}
 .fit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:18px}
 .fit-card{padding:24px;border-radius:18px;background:var(--soft)}
 .fit-card h3{font-size:1.625rem;margin-bottom:10px}
@@ -288,11 +295,9 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
   .search-box{margin-top:16px}
   .wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:auto}
   .wall a{grid-column:span 2;height:148px;padding:11px 12px}
-  .wall a:nth-child(-n+2){grid-column:span 3}
   .wall b{font-size:1.5rem}
   .wall span{font-size:.9375rem}
-  .wall svg{height:62%;bottom:3%}
-  .wall a:nth-child(n+3) svg{height:58%}
+  .wall svg{width:auto;height:58%;bottom:3%}
   .wall a:last-child b{font-size:1.4rem}
   .product-grid{grid-template-columns:minmax(0,1fr);gap:18px}
   .product-card{flex-direction:row;align-items:center;gap:16px;contain-intrinsic-size:auto 128px}
