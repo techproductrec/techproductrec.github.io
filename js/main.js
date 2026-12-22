@@ -1,4 +1,4 @@
-// ===== Google Analytics =====
+// Google Analytics
 // Paste the Measurement ID (G-XXXXXXXXXX) between the quotes to switch it on.
 const GA_MEASUREMENT_ID = '';
 
@@ -13,152 +13,87 @@ function initAnalytics() {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
   document.head.appendChild(script);
 }
+initAnalytics();
 
-// ===== Theme Toggle =====
-function initTheme() {
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    updateThemeIcon(true);
-  }
-}
+const root = document.documentElement;
 
+// Theme: each page's <head> sets data-theme before first paint; this flips and remembers it.
 function toggleTheme() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if (isDark) {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('theme', 'light');
-    updateThemeIcon(false);
-  } else {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', 'dark');
-    updateThemeIcon(true);
-  }
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
 }
+document.querySelector('.theme-toggle')?.addEventListener('click', toggleTheme);
 
-function updateThemeIcon(isDark) {
-  const btn = document.querySelector('.theme-toggle');
-  if (btn) {
-    btn.innerHTML = isDark ? '☀️' : '🌙';
-    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-  }
+// Phone menu
+const menuBtn = document.querySelector('.hamburger');
+const menu = document.getElementById('mobileNav');
+function setMenu(open) {
+  menu.classList.toggle('active', open);
+  menuBtn.setAttribute('aria-expanded', open);
 }
-
-// ===== Mobile Navigation =====
-function toggleMobileNav() {
-  const nav = document.getElementById('mobileNav');
-  const hamburger = document.querySelector('.hamburger');
-  if (nav) {
-    nav.classList.toggle('active');
-    if (hamburger) {
-      hamburger.classList.toggle('active');
-    }
-  }
-}
-
-// ===== Navbar Scroll Effect =====
-function initNavbar() {
-  const navbar = document.querySelector('.navbar');
-  if (!navbar) return;
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 10) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+if (menuBtn && menu) {
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('active')) { setMenu(false); menuBtn.focus(); }
   });
 }
 
-// ===== Search & Filter =====
-function initSearchFilter() {
-  const searchInput = document.getElementById('searchInput');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('#productGrid .product-card');
-  const noResults = document.querySelector('.no-results');
+// Search and category filters
+const searchInput = document.getElementById('searchInput');
+const cards = [...document.querySelectorAll('#productGrid .product-card')];
+if (searchInput && cards.length) {
+  const buttons = [...document.querySelectorAll('.filter-btn')];
+  const status = document.getElementById('listStatus');
+  const none = document.getElementById('noResults');
+  const words = cards.map(c => (c.textContent + ' ' + (c.dataset.search || '')).toLowerCase());
+  let active = 'all';
 
-  if (!searchInput || !cards.length) return;
-
-  let activeFilter = 'all';
-
-  function setFilter(filter) {
-    activeFilter = filter;
-    filterBtns.forEach(b => b.classList.remove('active'));
-    const matchingBtn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
-    if (matchingBtn) matchingBtn.classList.add('active');
-    filterCards();
-  }
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      setFilter(btn.dataset.filter);
+  const apply = () => {
+    const terms = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((card, i) => {
+      const ok = (active === 'all' || card.dataset.category === active) && terms.every(t => words[i].includes(t));
+      card.hidden = !ok;
+      if (ok) shown++;
     });
+    none.style.display = shown ? 'none' : 'block';
+    status.textContent = shown + (shown === 1 ? ' review' : ' reviews');
+  };
+  const setFilter = f => {
+    active = buttons.some(b => b.dataset.filter === f) ? f : 'all';
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === active));
+    apply();
+  };
+  const toList = () => document.getElementById('reviews').scrollIntoView();
+
+  buttons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+  searchInput.addEventListener('input', apply);
+  document.querySelector('.search-box').addEventListener('submit', e => { e.preventDefault(); searchInput.blur(); toList(); });
+  // Category links work without JavaScript too: they point at ?cat=...
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-filter]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    searchInput.value = '';
+    setFilter(link.dataset.filter);
+    toList();
   });
 
-  searchInput.addEventListener('input', filterCards);
-
-  // Category from the address, e.g. /?cat=tv
-  const urlParams = new URLSearchParams(window.location.search);
-  const catParam = urlParams.get('cat');
-  if (catParam && catParam !== 'all') {
-    setFilter(catParam);
-  }
-
-  // Search from the address, e.g. /?q=monitor
-  const queryParam = urlParams.get('q');
-  if (queryParam) {
-    searchInput.value = queryParam;
-    filterCards();
-    document.getElementById('reviews')?.scrollIntoView();
-  }
-
-  function filterCards() {
-    const query = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-      const desc = card.querySelector('.product-desc')?.textContent.toLowerCase() || '';
-      const category = card.dataset.category.toLowerCase();
-
-      const matchesSearch = !query || title.includes(query) || desc.includes(query);
-      const matchesFilter = activeFilter === 'all' || category === activeFilter;
-
-      if (matchesSearch && matchesFilter) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
-    });
-
-    if (noResults) {
-      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-  }
-
-  // Expose setFilter globally for onclick handlers
-  window.setFilter = setFilter;
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) searchInput.value = params.get('q');
+  setFilter(params.get('cat') || 'all');
+  if (params.get('q') || params.get('cat')) toList();
 }
 
-// ===== Smooth Scroll for Anchor Links =====
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
+// Phone buy bar: out of the way while another buy button is on screen
+const bar = document.querySelector('.buy-bar');
+if (bar && 'IntersectionObserver' in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    bar.classList.toggle('away', seen.size > 0);
   });
+  document.querySelectorAll('main .buy-link').forEach(b => io.observe(b));
 }
-
-// ===== Initialize =====
-document.addEventListener('DOMContentLoaded', () => {
-  initAnalytics();
-  initTheme();
-  initNavbar();
-  initSearchFilter();
-  initSmoothScroll();
-});
