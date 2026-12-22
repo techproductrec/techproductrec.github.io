@@ -3,10 +3,5 @@
   "@type": "WebSite",
   "name": "Tech Product Rec",
   "url": "https://techproductrec.github.io/",
-  "description": "Expert reviews and recommendations for the best tech products including smartphones, laptops, TVs, monitors, chargers, home appliances and accessories.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://techproductrec.github.io/?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
+  "description": "Product reviews and side-by-side comparisons for shoppers in India: monitors, laptops, TVs, 5G phones, fridges, chargers and office gear."
 }

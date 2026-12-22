@@ -1,3 +1,19 @@
+// ===== Google Analytics =====
+// Paste the Measurement ID (G-XXXXXXXXXX) between the quotes to switch it on.
+const GA_MEASUREMENT_ID = '';
+
+function initAnalytics() {
+  if (!GA_MEASUREMENT_ID) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+}
+
 // ===== Theme Toggle =====
 function initTheme() {
   const saved = localStorage.getItem('theme');
@@ -58,7 +74,7 @@ function initNavbar() {
 function initSearchFilter() {
   const searchInput = document.getElementById('searchInput');
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.product-card');
+  const cards = document.querySelectorAll('#productGrid .product-card');
   const noResults = document.querySelector('.no-results');
 
   if (!searchInput || !cards.length) return;
@@ -81,20 +97,19 @@ function initSearchFilter() {
 
   searchInput.addEventListener('input', filterCards);
 
-  // Handle category links from review page breadcrumbs
-  document.querySelectorAll('.breadcrumb a[data-filter]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.location.href = link.href;
-      setTimeout(() => setFilter(link.dataset.filter), 100);
-    });
-  });
-
-  // Handle hash-based category filtering (e.g., index.html#reviews&cat=tv)
+  // Category from the address, e.g. /?cat=tv
   const urlParams = new URLSearchParams(window.location.search);
   const catParam = urlParams.get('cat');
   if (catParam && catParam !== 'all') {
     setFilter(catParam);
+  }
+
+  // Search from the address, e.g. /?q=monitor
+  const queryParam = urlParams.get('q');
+  if (queryParam) {
+    searchInput.value = queryParam;
+    filterCards();
+    document.getElementById('reviews')?.scrollIntoView();
   }
 
   function filterCards() {
@@ -141,6 +156,7 @@ function initSmoothScroll() {
 
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
+  initAnalytics();
   initTheme();
   initNavbar();
   initSearchFilter();
