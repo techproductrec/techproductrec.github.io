@@ -160,12 +160,12 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
 .review-hero .pic{align-self:end}
 .review-hero .pic svg{width:112%;max-width:none;height:auto;margin-bottom:-1%}
 .review-hero .pic img{width:100%;border-radius:16px;margin-block:32px}
-.buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px;padding:14px;border-radius:18px;background:var(--card);color:var(--ink);max-width:560px}
+.buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px;padding:14px;border-radius:18px;background:var(--card);color:var(--ink);width:fit-content;max-width:560px}
 .buy-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 24px;border-radius:12px;background:var(--buy);color:#171412;font-weight:700;font-size:1.125rem;text-decoration:none;white-space:nowrap}
 .buy-link:hover{background:var(--buy-hover)}
 .buy-link svg{width:18px;height:18px}
 .paid-note{font-size:.9375rem;line-height:1.4;color:var(--muted)}
-.buy-row .paid-note{flex:1 1 200px}
+.buy-row .paid-note{flex:0 1 auto;padding-inline:4px}
 .review-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px 72px;padding-block:clamp(32px,5vw,64px)}
 .pros-cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .pros-cons h3{font-size:2.25rem;margin-bottom:14px}
@@ -214,7 +214,7 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
 .compare-page ul{columns:1}
 .basis-note{margin-top:24px!important;padding:16px 20px;border-radius:14px;background:var(--soft)}
 .compare-page>.product-grid{margin-top:18px}
-.compare-page .buy-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:none;gap:10px;margin-top:22px}
+.compare-page .buy-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));width:auto;max-width:none;gap:10px;margin-top:22px}
 .compare-page>.buy-row{padding:0;background:none}
 .compare-page>.paid-note{margin-top:10px}
 .bottom-line .paid-note{margin-top:12px}
@@ -318,6 +318,7 @@ h2{font-size:clamp(2rem,4.4vw,3.25rem)}
   .review-hero .pic{margin-top:-8px}
   .review-hero .pic svg{width:100%}
   .review-hero .say{padding-bottom:12px}
+  .buy-row{width:auto}
   .buy-row .buy-link{flex:1 1 100%}
   .buy-row .paid-note{flex-basis:100%}
   .spec-table{grid-template-columns:repeat(2,minmax(0,1fr))}
